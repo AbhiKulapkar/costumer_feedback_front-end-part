@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="login-view" class="card view active">
+        <h2>Login</h2>
+        <input id="log-user" type="text" placeholder="Username">
+        <input id="log-pass" type="password" placeholder="Password">
+        <button onclick="loginUser()">Log In</button>
+        <p class="toggle-link" onclick="switchView('register-view')">Don't have an account? Sign Up</p>
+    </div>
+
+    <div id="register-view" class="card view">
+        <h2>Register</h2>
+        <input id="reg-user" type="text" placeholder="Username">
+        <input id="reg-email" type="email" placeholder="Email">
+        <input id="reg-pass" type="password" placeholder="Password">
+        <input id="reg-conf" type="password" placeholder="Confirm Password">
+        <button onclick="registerUser()">Sign up</button>
+        <p class="toggle-link" onclick="switchView('login-view')">Already have an account? Login</p>
+    </div>
+
+    <div id="feedback-view" class="card view">
+        <h2>Feedback</h2>
+        <div class="tab-container" id="user-tabs">
+            <button id="tab-add" class="tab active-tab" onclick="setFeedbackMode('add')">Add Feedback</button>
+            <button id="tab-edit" class="tab" onclick="setFeedbackMode('edit')">Edit Feedback</button>
+        </div>
+        <textarea id="feedback-text" placeholder="Write your feedback here..."></textarea>
+        <button onclick="submitFeedback()">Submit</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="admin-view" class="card admin-card view">
+        <h2>Admin Dashboard</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Feedback</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="admin-table-body">
+                </tbody>
+        </table>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
