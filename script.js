@@ -1,5 +1,4 @@
-// --- STATE MANAGEMENT ---
-// Rule 4: Admin already exists.
+
 var users = [
     { username: "admin", email: "admin@system.com", password: "admin", role: "admin" }
 ];
@@ -8,17 +7,17 @@ var nextFeedbackId = 1;
 
 var currentUsername = "";
 var currentRole = "";
-var currentEditId = -1; // -1 means we are not currently editing anything
+var currentEditId = -1; 
 
-// --- NAVIGATION LOGIC ---
+
 function switchView(targetId) {
-    // Pure logic to hide all views manually
+    
     document.getElementById('login-view').className = "card view";
     document.getElementById('register-view').className = "card view";
     document.getElementById('feedback-view').className = "card view";
     document.getElementById('admin-view').className = "card admin-card view";
 
-    // Show target
+    
     if(targetId === 'admin-view') {
         document.getElementById(targetId).className = "card admin-card view active";
         renderAdminTable();
@@ -36,7 +35,7 @@ function logout() {
     switchView('login-view');
 }
 
-// --- RULE 2: REGISTRATION LOGIC ---
+
 function registerUser() {
     var u = document.getElementById('reg-user').value;
     var e = document.getElementById('reg-email').value;
@@ -52,7 +51,7 @@ function registerUser() {
         return;
     }
 
-    // Pure logic duplicate check
+    
     var userExists = false;
     for (var i = 0; i < users.length; i++) {
         if (users[i].username === u) {
@@ -66,13 +65,13 @@ function registerUser() {
         return;
     }
 
-    // Pure logic array insertion
+    
     var newUser = { username: u, email: e, password: p1, role: "user" };
     users[users.length] = newUser; 
 
     alert("Registration successful! Please login.");
     
-    // Clear fields
+    
     document.getElementById('reg-user').value = "";
     document.getElementById('reg-email').value = "";
     document.getElementById('reg-pass').value = "";
@@ -81,13 +80,13 @@ function registerUser() {
     switchView('login-view');
 }
 
-// --- RULE 1: LOGIN LOGIC ---
+
 function loginUser() {
     var u = document.getElementById('log-user').value;
     var p = document.getElementById('log-pass').value;
     var userFound = false;
 
-    // Pure logic credential check
+    
     for (var i = 0; i < users.length; i++) {
         if (users[i].username === u) {
             if (users[i].password === p) {
@@ -104,18 +103,18 @@ function loginUser() {
         return;
     }
 
-    // Route based on role
+    
     if (currentRole === "admin") {
         switchView('admin-view');
     } else {
-        // Standard User
+        
         document.getElementById('user-tabs').style.display = "flex"; // Show tabs
         setFeedbackMode('add');
         switchView('feedback-view');
     }
 }
 
-// --- RULE 3: USER ADD/EDIT LOGIC ---
+
 function setFeedbackMode(mode) {
     var input = document.getElementById('feedback-text');
     var addTab = document.getElementById('tab-add');
@@ -127,7 +126,7 @@ function setFeedbackMode(mode) {
         currentEditId = -1;
         input.value = "";
     } else if (mode === 'edit') {
-        // Find user's own feedback
+        
         var myText = "";
         var myId = -1;
 
@@ -150,7 +149,7 @@ function setFeedbackMode(mode) {
     }
 }
 
-// --- SUBMIT LOGIC (Handles Both Add and Update) ---
+
 function submitFeedback() {
     var textValue = document.getElementById('feedback-text').value;
 
@@ -160,7 +159,7 @@ function submitFeedback() {
     }
 
     if (currentEditId !== -1) {
-        // UPDATE EXISTING
+        
         for (var i = 0; i < feedbacks.length; i++) {
             if (feedbacks[i].id === currentEditId) {
                 feedbacks[i].text = textValue;
@@ -169,8 +168,7 @@ function submitFeedback() {
         }
         alert("Feedback updated successfully!");
     } else {
-        // ADD NEW
-        // Prevent user from submitting twice (Rule 3 enforcement)
+        
         if (currentRole === "user") {
             var hasFeedback = false;
             for (var j = 0; j < feedbacks.length; j++) {
@@ -185,7 +183,7 @@ function submitFeedback() {
             }
         }
 
-        // Pure logic array insertion
+        
         var newFeedback = {
             id: nextFeedbackId,
             username: currentUsername,
@@ -198,7 +196,7 @@ function submitFeedback() {
 
     document.getElementById('feedback-text').value = "";
     
-    // Return to correct view
+    
     if (currentRole === "admin") {
         switchView('admin-view');
     } else {
@@ -206,12 +204,12 @@ function submitFeedback() {
     }
 }
 
-// --- RULE 4: ADMIN DASHBOARD LOGIC ---
+
 function renderAdminTable() {
     var tbody = document.getElementById('admin-table-body');
     var htmlBuilder = "";
 
-    // Pure logic DOM string building
+    
     for (var i = 0; i < feedbacks.length; i++) {
         var f = feedbacks[i];
         htmlBuilder += "<tr>";
@@ -238,13 +236,13 @@ function adminEdit(idToEdit) {
     }
 
     currentEditId = idToEdit;
-    document.getElementById('user-tabs').style.display = "none"; // Hide tabs for admin editing
+    document.getElementById('user-tabs').style.display = "none"; 
     document.getElementById('feedback-text').value = textToEdit;
-    switchView('feedback-view'); // Take admin to the form
+    switchView('feedback-view'); 
 }
 
 function adminDelete(idToDelete) {
-    // Pure logic array filtering (creating a new array)
+    
     var newArray = [];
     var newIndex = 0;
 
@@ -255,6 +253,6 @@ function adminDelete(idToDelete) {
         }
     }
 
-    feedbacks = newArray; // Reassign the array
-    renderAdminTable(); // Refresh the UI
+    feedbacks = newArray; 
+    renderAdminTable(); 
 }
